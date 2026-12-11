@@ -15,7 +15,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#07080d;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#f4f6fb;--mut:#a7adbd;--acc:#6d5cff;--acc2:#00c2ff}
 body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
-.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 420px at 15% -5%,rgba(109,92,255,.35),transparent 60%),radial-gradient(700px 420px at 90% 10%,rgba(0,194,255,.25),transparent 60%),radial-gradient(600px 500px at 50% 110%,rgba(255,92,168,.18),transparent 60%)}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 10% -10%,rgba(124,92,255,.55),transparent 60%),radial-gradient(800px 500px at 95% 0%,rgba(0,194,255,.45),transparent 60%),radial-gradient(700px 600px at 50% 115%,rgba(255,92,168,.35),transparent 60%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:auto,auto,auto,44px 44px,44px 44px;animation:drift 14s ease-in-out infinite alternate}
 .wrap{position:relative;max-width:560px;margin:0 auto;padding:56px 20px 40px;text-align:center}
 .avatar{width:104px;height:104px;border-radius:32px;margin:0 auto 20px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;box-shadow:0 20px 50px rgba(109,92,255,.45)}
 h1{font-size:40px;font-weight:800;letter-spacing:-.5px}
@@ -31,6 +31,8 @@ h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-backgro
 .social a{color:var(--mut);text-decoration:none;font-weight:700;font-size:14px;border:1px solid var(--line);padding:9px 16px;border-radius:999px;transition:.2s}
 .social a:hover{color:#fff;border-color:rgba(255,255,255,.35)}
 footer{color:#626a7d;font-size:13px;margin-top:30px}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.08) translateY(-12px)}}
+.card,.app{box-shadow:0 18px 40px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>

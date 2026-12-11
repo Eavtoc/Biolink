@@ -11,7 +11,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#07080d;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#f4f6fb;--mut:#a7adbd;--acc:#6d5cff;--acc2:#00c2ff}
 body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
-.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 420px at 15% -5%,rgba(109,92,255,.35),transparent 60%),radial-gradient(700px 420px at 90% 10%,rgba(0,194,255,.25),transparent 60%)}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 10% -10%,rgba(124,92,255,.55),transparent 60%),radial-gradient(800px 500px at 95% 0%,rgba(0,194,255,.45),transparent 60%),radial-gradient(700px 600px at 50% 115%,rgba(255,92,168,.35),transparent 60%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:auto,auto,auto,44px 44px,44px 44px;animation:drift 14s ease-in-out infinite alternate}
 .wrap{position:relative;max-width:760px;margin:0 auto;padding:48px 20px 40px}
 a.back{color:var(--mut);text-decoration:none;font-weight:700}
 h1{font-size:36px;font-weight:800;margin:18px 0 8px}
@@ -25,6 +25,8 @@ p.sub{color:var(--mut);line-height:1.6;margin-bottom:28px}
 .app a{display:inline-block;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:12px}
 .note{margin-top:28px;color:var(--mut);line-height:1.7;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
 footer{color:#626a7d;font-size:13px;margin-top:30px;text-align:center}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.08) translateY(-12px)}}
+.card,.app{box-shadow:0 18px 40px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
