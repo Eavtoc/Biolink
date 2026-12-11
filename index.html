@@ -150,12 +150,29 @@ h1{font-size:56px;line-height:1.1;margin-top:24px}
 .cta-end h2{font-size:32px;font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
 .cta-end p{color:var(--mut);margin-bottom:24px}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;padding:64px 0 48px}.stats{grid-template-columns:1fr 1fr}.float-wa{right:16px;bottom:16px}}
+
+/* Takapedia-style topup layout */
+body{background:#0B0E1A}
+nav{background:#0F1326;border-bottom:1px solid rgba(255,255,255,.07)}
+.logo{font-size:22px}
+.banner{margin:24px 0;border-radius:16px;padding:40px;background:linear-gradient(120deg,#1B2452,#3B2A7A 55%,#6D28D9);color:#fff}
+.banner h2{font-size:32px;font-weight:600;letter-spacing:-.02em}
+.banner p{color:#C7CDF5;margin-top:8px}
+.tile-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.tile{border-radius:14px;overflow:hidden;background:#151A33;border:1px solid rgba(255,255,255,.07);text-decoration:none;color:#fff;transition:border-color .2s ease-out,transform .2s ease-out;display:block}
+.tile:hover{border-color:rgba(255,255,255,.25)}
+.tile .thumb{height:110px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600;letter-spacing:-.02em;color:#fff;text-align:center;padding:12px}
+.tile .meta{padding:14px}
+.tile b{font-size:15px;display:block}
+.tile small{color:#9AA3C7;font-size:13px}
+.sec-title{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:600;margin:40px 0 20px}
+.sec-title::before{content:'';width:4px;height:24px;border-radius:9999px;background:#6366F1}
 </style>
 </head>
 <body>
 <nav><div class="nav-in">
 <a class="logo" href="/">eav<span>toc</span></a>
-<div class="links"><a href="/katalog.html">Katalog</a><a href="/cek.html">Cek Pesanan</a><a href="/prem.html">Top Up Game</a><a href="/sewabot.html">Cek Pesanan</a><a href="https://wa.me/6285174137427">Kontak</a></div>
+<div class="links"><a href="/katalog.html">Topup</a><a href="/cek.html">Cek Transaksi</a><a href="/prem.html">Top Up Game</a><a href="/sewabot.html">Cek Transaksi</a><a href="https://wa.me/6285174137427">Kontak</a></div>
 <button class="burger" id="burger" aria-label="Menu">☰</button><div class="nav-cta"><button class="toggle" id="themeBtn" aria-label="Ganti tema"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="btn primary sm" href="https://wa.me/6285174137427">Order</a></div>
 </div></nav>
 
@@ -175,7 +192,7 @@ h1{font-size:56px;line-height:1.1;margin-top:24px}
 <div class="bubble them">Pembayaran diterima. Diamond sudah masuk, selamat push rank!</div>
 </aside>
 </div>
-<section id="layanan">
+<div class="banner"><h2>Top Up Game Termurah &amp; Tercepat</h2><p>Proses otomatis, pembayaran QRIS, diamond masuk dalam hitungan menit.</p></div><h2 class="sec-title">Populer Sekarang</h2><div class="tile-grid"><a class="tile" href="/katalog.html#order" onclick="localStorage.setItem('game','Mobile Legends')"><span class="thumb" style="background:linear-gradient(135deg,#2563EB,#7C3AED)">ML</span><span class="meta"><b>Mobile Legends</b><small>Diamond MLBB</small></span></a><a class="tile" href="/katalog.html#order" onclick="localStorage.setItem('game','Free Fire')"><span class="thumb" style="background:linear-gradient(135deg,#F59E0B,#EF4444)">FF</span><span class="meta"><b>Free Fire</b><small>Diamond FF</small></span></a><a class="tile" href="/katalog.html#order" onclick="localStorage.setItem('game','PUBG Mobile')"><span class="thumb" style="background:linear-gradient(135deg,#334155,#F59E0B)">PUBG</span><span class="meta"><b>PUBG Mobile</b><small>UC</small></span></a><a class="tile" href="/katalog.html#order" onclick="localStorage.setItem('game','Genshin Impact')"><span class="thumb" style="background:linear-gradient(135deg,#0EA5E9,#6366F1)">GI</span><span class="meta"><b>Genshin Impact</b><small>Genesis Crystal</small></span></a><a class="tile" href="/katalog.html#order" onclick="localStorage.setItem('game','Valorant')"><span class="thumb" style="background:linear-gradient(135deg,#EF4444,#7F1D1D)">VAL</span><span class="meta"><b>Valorant</b><small>Valorant Points</small></span></a><a class="tile" href="/katalog.html#order" onclick="localStorage.setItem('game','Roblox')"><span class="thumb" style="background:linear-gradient(135deg,#475569,#0F172A)">RBX</span><span class="meta"><b>Roblox</b><small>Robux</small></span></a><a class="tile" href="/katalog.html#order" onclick="localStorage.setItem('game','Honor of Kings')"><span class="thumb" style="background:linear-gradient(135deg,#B45309,#78350F)">HOK</span><span class="meta"><b>Honor of Kings</b><small>Tokens</small></span></a><a class="tile" href="/katalog.html#order" onclick="localStorage.setItem('game','Call of Duty Mobile')"><span class="thumb" style="background:linear-gradient(135deg,#166534,#052E16)">CODM</span><span class="meta"><b>Call of Duty Mobile</b><small>CP</small></span></a></div><section id="layanan">
 <div class="sec-head"><small>Layanan</small><h2>Semua yang kamu butuhkan, satu tempat.</h2><p>Tidak perlu keliling cari seller. Pilih layanan, klik, langsung terhubung.</p></div>
 <div class="grid">
 <a class="card" href="/prem.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7 7 .5-5.4 4.7L18.5 22 12 18l-6.5 4 1.9-7.8L2 9.5 9 9z"/></svg></span><span><b>Top Up Game</b><small>Netflix, Spotify, YouTube, Canva, dan lainnya dengan harga bersahabat.</small></span><span class="arrow">›</span></a>
@@ -245,7 +262,7 @@ h1{font-size:56px;line-height:1.1;margin-top:24px}
 <a class="float-wa" href="https://wa.me/6285174137427?text=Halo%20eavtoc%2C%20saya%20mau%20tanya-tanya%20dulu." aria-label="Chat WhatsApp eavtoc"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63M12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9C23.93 5.34 18.6 0 12.04 0"/></svg></a>
 <footer><div class="foot-grid">
 <div><a class="logo" href="/">eav<span>toc</span></a><p>Aplikasi premium dan sewa bot WhatsApp. Cepat, aman, bergaransi.</p></div>
-<div><h4>Layanan</h4><a href="/prem.html">Top Up Game</a><a href="/sewabot.html">Cek Pesanan</a><a href="https://chat.whatsapp.com/K9JZl4Xyl7p9t14QHvVM3w">Grup WhatsApp</a></div>
+<div><h4>Layanan</h4><a href="/prem.html">Top Up Game</a><a href="/sewabot.html">Cek Transaksi</a><a href="https://chat.whatsapp.com/K9JZl4Xyl7p9t14QHvVM3w">Grup WhatsApp</a></div>
 <div><h4>Bantuan</h4><a href="https://wa.me/6285174137427">FAQ</a><a href="https://wa.me/6285174137427">Kontak</a><a href="https://wa.me/6285174137427">Syarat &amp; Ketentuan</a></div>
 <div><h4>Hubungi Kami</h4><a href="https://wa.me/6285174137427">WhatsApp</a><a href="https://www.instagram.com/eavtoc_a">Instagram</a><a href="https://t.me/eavtoc">Telegram</a></div>
 </div><div style="max-width:1200px;margin:32px auto 0">© 2026 eavtoc.my.id · Semua merek dagang adalah milik masing-masing pemiliknya. eavtoc tidak berafiliasi dengan mereka.</div></footer>
