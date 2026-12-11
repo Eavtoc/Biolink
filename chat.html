@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chat Berdua — eavtoc</title>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#0B141A;color:#E9EDEF;height:100dvh;display:flex;flex-direction:column}
+header{background:#1F2C34;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.ava{width:42px;height:42px;border-radius:50%;background:#00A884;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+header b{font-size:16px}header small{color:#8696A0;display:block}
+#msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:#0B141A}
+.b{max-width:78%;padding:8px 12px;border-radius:10px;font-size:15px;line-height:1.45;word-wrap:break-word}
+.me{align-self:flex-end;background:#005C4B;border-top-right-radius:0}
+.them{align-self:flex-start;background:#1F2C34;border-top-left-radius:0}
+.b small{display:block;text-align:right;color:#8696A0;font-size:11px;margin-top:4px}
+form{display:flex;gap:8px;padding:10px;background:#1F2C34}
+input{flex:1;border:none;border-radius:9999px;padding:13px 18px;background:#2A3942;color:#E9EDEF;font-size:16px;outline:none}
+button{width:50px;height:50px;border:none;border-radius:50%;background:#00A884;color:#fff;font-size:20px;cursor:pointer}
+#setup{position:fixed;inset:0;background:#0B141A;display:flex;align-items:center;justify-content:center;padding:24px;z-index:5}
+.card{background:#1F2C34;border-radius:16px;padding:28px;width:min(400px,100%)}
+.card h1{font-size:22px;margin-bottom:8px}.card p{color:#8696A0;margin-bottom:20px;line-height:1.5}
+.card input{width:100%;margin-bottom:12px;border-radius:10px}
+.card button{width:100%;border-radius:10px;height:50px;font-size:16px;font-weight:600}
+</style></head><body>
+<div id="setup"><div class="card"><h1>Chat Berdua</h1><p>Masukkan nama kamu dan kode ruangan yang sama dengan pasanganmu. Kode ini rahasia berdua saja.</p>
+<input id="nama" placeholder="Nama kamu"><input id="kode" placeholder="Kode ruangan rahasia"><button id="masuk">Masuk Chat</button></div></div>
+<header><span class="ava">♥</span><span><b id="judul">Sayang</b><small id="status">menghubungkan...</small></span></header>
+<div id="msgs"></div>
+<form id="f"><input id="t" placeholder="Ketik pesan" autocomplete="off"><button aria-label="Kirim">➤</button></form>
+<script>
+let client,topic,myName;
+const $=id=>document.getElementById(id);
+function add(text,me,time){const d=document.createElement('div');d.className='b '+(me?'me':'them');d.textContent=text;const s=document.createElement('small');s.textContent=time||new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});d.appendChild(s);$('msgs').appendChild(d);$('msgs').scrollTop=1e9;}
+$('masuk').onclick=()=>{
+ myName=$('nama').value.trim()||'Aldi';
+ const kode=$('kode').value.trim(); if(!kode){alert('Isi kode ruangan dulu');return;}
+ localStorage.setItem('chat-nama',myName);localStorage.setItem('chat-kode',kode);
+ topic='eavtoc-chat/'+kode.replace(/[^a-zA-Z0-9-_]/g,'');
+ $('setup').style.display='none';
+ client=mqtt.connect('wss://broker.hivemq.com:8884/mqtt');
+ client.on('connect',()=>{$('status').textContent='online';client.subscribe(topic);});
+ client.on('message',(t,p)=>{try{const m=JSON.parse(p.toString());if(m.from!==myName)add(m.text,false,m.time);}catch(e){}});
+ client.on('error',()=>$('status').textContent='koneksi bermasalah');
+};
+$('nama').value=localStorage.getItem('chat-nama')||'';
+$('kode').value=localStorage.getItem('chat-kode')||'';
+$('f').onsubmit=e=>{e.preventDefault();const text=$('t').value.trim();if(!text||!client)return;
+ const time=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+ add(text,true,time);client.publish(topic,JSON.stringify({from:myName,text,time}));$('t').value='';};
+</script></body></html>
