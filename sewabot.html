@@ -44,6 +44,20 @@ p.sub{color:var(--mut);margin:16px 0 30px;max-width:580px;font-size:16px}
 .note b{color:var(--txt)}
 footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 20px;text-align:center;color:var(--mut);font-size:14px;position:relative}
 @media(max-width:640px){.links{display:none}.grid{grid-template-columns:1fr}}
+
+.qris{margin-top:26px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:34px 22px;position:relative;overflow:hidden}
+.qris h2{font-size:26px;font-weight:800;letter-spacing:-.4px}
+.qris p{color:var(--mut);margin:8px auto 24px;max-width:440px}
+.frame{position:relative;width:min(320px,82vw);margin:0 auto;padding:14px;border-radius:28px;background:#fff;box-shadow:0 24px 60px rgba(99,102,241,.45);animation:floaty 3.2s ease-in-out infinite}
+.frame::before{content:"";position:absolute;inset:-3px;border-radius:31px;padding:3px;background:conic-gradient(from var(--a,0deg),var(--acc),var(--vio),var(--cyan),var(--acc));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 4s linear infinite}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.frame img{width:100%;display:block;border-radius:18px}
+.scan{position:absolute;left:22px;right:22px;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 18px var(--cyan);animation:scan 2.6s ease-in-out infinite}
+@keyframes scan{0%,100%{top:12%}50%{top:86%}}
+.qris .dl{display:inline-flex;align-items:center;min-height:48px;margin-top:24px;background:linear-gradient(135deg,var(--acc),var(--vio));color:#fff;text-decoration:none;font-weight:800;padding:12px 26px;border-radius:14px;transition:.25s}
+.qris .dl:hover{transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -69,6 +83,13 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 20px;text-a
 <div class="app"><div class="ico">👥</div><b>Untuk Semua Grup</b><small>Grup pertemanan, komunitas, sampai grup jualan.</small></div>
 <div class="app"><div class="ico">✉</div><b>Support Fast Respon</b><small>Ada pertanyaan? Chat WhatsApp, dibalas cepat.</small></div>
 </div>
+
+<section class="qris">
+<h2>Bayar pakai QRIS</h2>
+<p>Scan QRIS di bawah ini dari aplikasi bank atau e-wallet favoritmu, lalu kirim bukti pembayarannya ke WhatsApp.</p>
+<div class="frame"><img src="/_assetssewabot/media/b0aff317d424806584bfc1826e3d4835.png" alt="QRIS eavtoc"><span class="scan"></span></div>
+<a class="dl" href="/_assetssewabot/media/b0aff317d424806584bfc1826e3d4835.png" download>Download QRIS</a>
+</section>
 <div class="note"><b>Cara sewa:</b> klik Sewa Sekarang, sebutkan durasi yang kamu mau dan link grupmu, lakukan pembayaran, bot langsung masuk grup. Garansi berlaku selama masa sewa sesuai ketentuan.</div>
 </div>
 <footer>© 2026 eavtoc.my.id</footer>
