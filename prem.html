@@ -1,50 +1,75 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aplikasi Premium — eavtoc</title>
-<meta name="description" content="Daftar aplikasi premium eavtoc. Order cepat lewat WhatsApp.">
+<meta name="description" content="Daftar aplikasi premium eavtoc. Order cepat lewat WhatsApp, garansi masa aktif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#07080d;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#f4f6fb;--mut:#a7adbd;--acc:#6d5cff;--acc2:#00c2ff}
-body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
-.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 10% -10%,rgba(124,92,255,.55),transparent 60%),radial-gradient(800px 500px at 95% 0%,rgba(0,194,255,.45),transparent 60%),radial-gradient(700px 600px at 50% 115%,rgba(255,92,168,.35),transparent 60%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:auto,auto,auto,44px 44px,44px 44px;animation:drift 14s ease-in-out infinite alternate}
-.wrap{position:relative;max-width:760px;margin:0 auto;padding:48px 20px 40px}
-a.back{color:var(--mut);text-decoration:none;font-weight:700}
-h1{font-size:36px;font-weight:800;margin:18px 0 8px}
-h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-p.sub{color:var(--mut);line-height:1.6;margin-bottom:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.app{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;backdrop-filter:blur(12px)}
-.app .ico{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:linear-gradient(135deg,var(--acc),var(--acc2));margin-bottom:14px}
-.app b{font-size:17px;display:block;margin-bottom:6px}
-.app small{color:var(--mut);line-height:1.5;display:block;margin-bottom:16px}
-.app a{display:inline-block;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:12px}
-.note{margin-top:28px;color:var(--mut);line-height:1.7;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
-footer{color:#626a7d;font-size:13px;margin-top:30px;text-align:center}
-@keyframes drift{from{transform:scale(1)}to{transform:scale(1.08) translateY(-12px)}}
-.card,.app{box-shadow:0 18px 40px rgba(0,0,0,.35)}
+:root{--bg:#101114;--surface:rgba(255,255,255,.045);--line:rgba(255,255,255,.1);--txt:#f6f7fb;--mut:#a3a8b8;--acc:#6366f1;--vio:#a78bfa;--cyan:#67e8f9;--nav:rgba(16,17,20,.72)}
+[data-theme=light]{--bg:#f8f8fa;--surface:#fff;--line:rgba(16,17,20,.09);--txt:#14151c;--mut:#5c6274;--nav:rgba(248,248,250,.8)}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;transition:background .3s,color .3s;overflow-x:hidden}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(760px 420px at 12% -8%,rgba(99,102,241,.28),transparent 62%),radial-gradient(680px 420px at 92% 4%,rgba(103,232,249,.16),transparent 62%),radial-gradient(620px 520px at 50% 112%,rgba(167,139,250,.18),transparent 62%)}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(16px);background:var(--nav);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:24px}
+.logo{font-weight:800;font-size:20px;color:var(--txt);text-decoration:none}
+.logo span{background:linear-gradient(90deg,var(--acc),var(--vio),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:20px;margin-left:auto}
+.links a{color:var(--mut);text-decoration:none;font-weight:600;font-size:14px}
+.links a:hover{color:var(--txt)}
+.toggle{margin-left:8px;border:1px solid var(--line);background:var(--surface);color:var(--txt);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;min-height:40px}
+.wrap{position:relative;max-width:1080px;margin:0 auto;padding:56px 20px 20px}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--mut);font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;margin-bottom:18px}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800;letter-spacing:-1.2px;line-height:1.1}
+h1 .grad{background:linear-gradient(90deg,var(--acc),var(--vio),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+p.sub{color:var(--mut);margin:16px 0 34px;max-width:560px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.app{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;transition:.25s}
+.app:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.55);box-shadow:0 22px 44px rgba(0,0,0,.28)}
+.ico{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:23px;background:linear-gradient(135deg,var(--acc),var(--vio));color:#fff;margin-bottom:16px}
+.app b{font-size:18px;display:block;margin-bottom:6px}
+.app small{color:var(--mut);line-height:1.55;display:block;margin-bottom:18px;font-size:14px}
+.app a{display:inline-flex;align-items:center;min-height:48px;background:linear-gradient(135deg,var(--acc),var(--vio));color:#fff;text-decoration:none;font-weight:800;padding:12px 24px;border-radius:14px;transition:.25s}
+.app a:hover{transform:translateY(-2px)}
+.app a:active{transform:scale(.97)}
+.note{margin-top:26px;color:var(--mut);line-height:1.75;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px}
+.note b{color:var(--txt)}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 20px;text-align:center;color:var(--mut);font-size:14px;position:relative}
+@media(max-width:640px){.links{display:none}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="glow"></div>
+<nav><div class="nav-in">
+<a class="logo" href="/">eav<span>toc</span></a>
+<div class="links"><a href="/">Beranda</a><a href="https://eavtoc.my.id/sewabot">Sewa Bot</a><a href="https://wa.me/6285174137427">Kontak</a></div>
+<button class="toggle" id="themeBtn" aria-label="Ganti tema">☀ Terang</button>
+</div></nav>
 <div class="wrap">
-<a class="back" href="/">‹ Kembali</a>
-<h1>Aplikasi <span>Premium</span></h1>
-<p class="sub">Pilih aplikasi premium favoritmu. Klik Order, nanti langsung diarahkan ke WhatsApp untuk cek harga dan stok terbaru.</p>
+<span class="badge">★ Katalog Premium</span>
+<h1>Aplikasi <span class="grad">Premium</span></h1>
+<p class="sub">Pilih aplikasi favoritmu, klik Order, dan langsung terhubung ke WhatsApp untuk cek harga dan stok terbaru. Cepat, aman, bergaransi.</p>
 <div class="grid">
-<div class="app"><div class="ico">🎬</div><b>Netflix</b><small>Nonton film dan series tanpa batas, kualitas HD.</small><a href="https://wa.me/6285174137427">Order</a></div>
-<div class="app"><div class="ico">🎵</div><b>Spotify</b><small>Musik tanpa iklan, download lagu favoritmu.</small><a href="https://wa.me/6285174137427">Order</a></div>
-<div class="app"><div class="ico">▶</div><b>YouTube Premium</b><small>Tanpa iklan, putar di latar belakang.</small><a href="https://wa.me/6285174137427">Order</a></div>
-<div class="app"><div class="ico">🎨</div><b>Canva Pro</b><small>Desain profesional dengan fitur premium lengkap.</small><a href="https://wa.me/6285174137427">Order</a></div>
-<div class="app"><div class="ico">🍿</div><b>Disney+ Hotstar</b><small>Film Marvel, Disney, dan series pilihan.</small><a href="https://wa.me/6285174137427">Order</a></div>
-<div class="app"><div class="ico">✨</div><b>Aplikasi Lainnya</b><small>Tanya aplikasi premium lain yang kamu cari.</small><a href="https://wa.me/6285174137427">Tanya Dulu</a></div>
+<div class="app"><div class="ico">🎬</div><b>Netflix</b><small>Nonton film dan series tanpa batas dengan kualitas HD.</small><a href="https://wa.me/6285174137427">Order Sekarang</a></div>
+<div class="app"><div class="ico">🎵</div><b>Spotify</b><small>Musik tanpa iklan dan download lagu favoritmu.</small><a href="https://wa.me/6285174137427">Order Sekarang</a></div>
+<div class="app"><div class="ico">▶</div><b>YouTube Premium</b><small>Tanpa iklan, putar video di latar belakang.</small><a href="https://wa.me/6285174137427">Order Sekarang</a></div>
+<div class="app"><div class="ico">🎨</div><b>Canva Pro</b><small>Desain profesional dengan fitur premium lengkap.</small><a href="https://wa.me/6285174137427">Order Sekarang</a></div>
+<div class="app"><div class="ico">🍿</div><b>Disney+ Hotstar</b><small>Film Marvel, Disney, dan series pilihan terbaik.</small><a href="https://wa.me/6285174137427">Order Sekarang</a></div>
+<div class="app"><div class="ico">✨</div><b>Aplikasi Lainnya</b><small>Cari aplikasi premium lain? Tanya dulu, siapa tahu ada.</small><a href="https://wa.me/6285174137427">Tanya Dulu</a></div>
 </div>
-<div class="note"><b>Cara order:</b> klik Order, sebutkan aplikasi dan durasi yang kamu mau, lakukan pembayaran, akun premium langsung dikirim. Garansi selama masa aktif sesuai ketentuan.</div>
+<div class="note"><b>Cara order:</b> klik Order, sebutkan aplikasi dan durasi yang kamu mau, lakukan pembayaran, akun premium langsung dikirim. Garansi berlaku selama masa aktif sesuai ketentuan.</div>
+</div>
 <footer>© 2026 eavtoc.my.id</footer>
-</div>
+<script>
+const btn=document.getElementById('themeBtn');
+const saved=localStorage.getItem('theme');
+if(saved){document.documentElement.dataset.theme=saved;btn.textContent=saved==='light'?'🌙 Gelap':'☀ Terang';}
+btn.onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('theme',next);btn.textContent=next==='light'?'🌙 Gelap':'☀ Terang';};
+</script>
 </body>
 </html>
