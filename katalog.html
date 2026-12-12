@@ -208,27 +208,46 @@ nav{background:#0F1326;border-bottom:1px solid rgba(255,255,255,.07)}
 <div class="stepbox"><h3><span>4</span>Jumlah &amp; Kode Promo</h3><div class="opts"><input class="input" id="jumlah" type="number" min="1" value="1" aria-label="Jumlah"><input class="input" id="promo" type="text" placeholder="Kode promo (jika ada)" aria-label="Kode promo"></div></div>
 <div class="stepbox"><h3><span>5</span>Pilih Pembayaran</h3><div class="opts"><button class="opt sel" type="button"><b>QRIS</b><small>Semua e-wallet &amp; bank</small></button><button class="opt" type="button" onclick="alert('Transfer: tanya admin via WhatsApp')"><b>Transfer Bank</b><small>Tanya admin</small></button></div></div>
 <div class="stepbox"><h3><span>6</span>Detail Kontak</h3><input class="input" id="kontak" type="tel" placeholder="Nomor WhatsApp kamu" aria-label="Nomor WhatsApp"></div>
-<div class="summary"><span><b id="ringkas">Pilih layanan dulu</b><br><small style="color:var(--mut)">Harga final dikonfirmasi admin via WhatsApp</small></span><button class="btn primary" id="pesanBtn" type="button">Pesan Sekarang</button></div>
+<div class="summary"><span><b id="ringkas">Pilih layanan dulu</b><br><small style="color:var(--mut)" id="totalHarga">Total dihitung otomatis</small></span><button class="btn primary" id="pesanBtn" type="button">Pesan Sekarang</button></div>
 </section>
 <script>
 const PRODUK=['Mobile Legends', 'Free Fire', 'PUBG Mobile', 'Genshin Impact', 'Valorant', 'Roblox', 'Honor of Kings', 'Call of Duty Mobile'];
-let selProduk='', selPaket='86 Diamond';
+const PAKET={
+'Mobile Legends':[['3 Diamond',1500],['12 Diamond',4000],['19 Diamond',6300],['28 Diamond',9200],['44 Diamond',13700],['59 Diamond',18200],['85 Diamond',26200],['170 Diamond',52200],['296 Diamond',90900],['568 Diamond',170300]],
+'Free Fire':[['5 Diamond',1000],['12 Diamond',2000],['50 Diamond',7500],['70 Diamond',9500],['140 Diamond',18500],['355 Diamond',46000],['720 Diamond',92000]],
+'PUBG Mobile':[['60 UC',17600],['325 UC',86500],['660 UC',172900]],
+'Genshin Impact':[['60 Genesis Crystal',20900],['330 Genesis Crystal',102600],['1090 Genesis Crystal',300200]],
+'Valorant':[['475 Points',56000],['1000 Points',112000],['2050 Points',224000]],
+'Roblox':[['80 Robux',15500],['400 Robux',72500],['800 Robux',144000]],
+'Honor of Kings':[['16 Token',3500],['80 Token',16000],['240 Token',47500]],
+'Call of Duty Mobile':[['31 CP',4800],['63 CP',9200],['128 CP',18000]]
+};
+const rp=n=>'Rp'+n.toLocaleString('id-ID');
+let selProduk='', selPaket='', selHarga=0;
 const po=document.getElementById('prodOpts'), pa=document.getElementById('paketOpts');
 function renderOpts(){
- po.innerHTML=PRODUK.map(n=>`<button type="button" class="opt ${n===selProduk?'sel':''}" onclick="pilihProduk('${n}')"><b>${n}</b></button>`).join('');
- pa.innerHTML=['86 Diamond','172 Diamond','257 Diamond','344 Diamond','429 Diamond','514 Diamond','706 Diamond','1050 Diamond'].map(n=>`<button type="button" class="opt ${n===selPaket?'sel':''}" onclick="selPaket='${n}';renderOpts()"><b>${n}</b><small>Harga via WhatsApp</small></button>`).join('');
- document.getElementById('ringkas').textContent=selProduk?selProduk+' · '+selPaket:'Pilih layanan dulu';
+ po.innerHTML=PRODUK.map(n=>`<button type="button" class="opt ${n===selProduk?'sel':''}" onclick="pilihProduk('${n}')"><b>${n}</b><small>Mulai ${rp(PAKET[n][0][1])}</small></button>`).join('');
+ const list=selProduk?PAKET[selProduk]:[];
+ pa.innerHTML=list.length?list.map(([n,h])=>`<button type="button" class="opt ${n===selPaket?'sel':''}" onclick="pilihPaket('${n}',${h})"><b>${n}</b><small>${rp(h)}</small></button>`).join(''):'<p style="color:var(--mut)">Pilih game dulu untuk melihat nominal dan harga.</p>';
+ const jml=Math.max(1,parseInt(document.getElementById('jumlah').value)||1);
+ document.getElementById('ringkas').textContent=selProduk&&selPaket?selProduk+' · '+selPaket:'Pilih layanan dulu';
+ document.getElementById('totalHarga').textContent=selHarga?('Total: '+rp(selHarga*jml)+' ('+jml+'x '+rp(selHarga)+')'):'Total dihitung otomatis';
 }
-function pilihProduk(n){selProduk=n;renderOpts();}
-renderOpts();
+function pilihProduk(n){selProduk=n;const f=PAKET[n][0];selPaket=f[0];selHarga=f[1];renderOpts();}
+function pilihPaket(n,h){selPaket=n;selHarga=h;renderOpts();}
+document.getElementById('jumlah').oninput=renderOpts;
+const awal=localStorage.getItem('game');
+if(awal&&PAKET[awal]){pilihProduk(awal);}else{renderOpts();}
 document.getElementById('q').oninput=e=>{const v=e.target.value.toLowerCase();document.querySelectorAll('#grid .prod').forEach(c=>c.style.display=c.dataset.name.includes(v)?'':'none');};
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');const f=t.dataset.f;document.querySelectorAll('#grid .prod').forEach(c=>c.style.display=(f==='Semua'||c.dataset.cat===f)?'':'none');});
 document.getElementById('pesanBtn').onclick=()=>{
- if(!selProduk){alert('Pilih game dulu ya');return;}
+ if(!selProduk||!selPaket){alert('Pilih game dan nominal dulu ya');return;}
  const inv='EVT-'+Date.now().toString(36).toUpperCase();
- const data={inv,produk:selProduk,paket:selPaket,jumlah:document.getElementById('jumlah').value,promo:document.getElementById('promo').value,kontak:document.getElementById('kontak').value,status:'Menunggu Pembayaran',tanggal:new Date().toLocaleString('id-ID')};
+ const jml=Math.max(1,parseInt(document.getElementById('jumlah').value)||1);
+ const total=selHarga*jml;
+ const data={inv,produk:selProduk,paket:selPaket,harga:selHarga,total,jumlah:jml,promo:document.getElementById('promo').value,kontak:document.getElementById('kontak').value,status:'Menunggu Pembayaran',tanggal:new Date().toLocaleString('id-ID')};
  localStorage.setItem('invoice-'+inv,JSON.stringify(data));
- const teks=`Halo eavtoc, saya mau top up.\nInvoice: ${inv}\nGame: ${selProduk}\nID Game: ${document.getElementById('idgame').value}${document.getElementById('server').value?' ('+document.getElementById('server').value+')':''}\nNominal: ${selPaket}\nJumlah: ${data.jumlah}${data.promo?'\nPromo: '+data.promo:''}\nPembayaran: QRIS\nMohon info harga dan ketersediaannya.`;
+ const teks=`Halo eavtoc, saya mau top up.\nInvoice: ${inv}\nGame: ${selProduk}\nID Game: ${document.getElementById('idgame').value}${document.getElementById('server').value?' ('+document.getElementById('server').value+')':''}\nNominal: ${selPaket}\nHarga: ${rp(selHarga)}\nJumlah: ${jml}\nTotal: ${rp(total)}${data.promo?'\nPromo: '+data.promo:''}\nPembayaran: QRIS\nMohon diproses ya.`;
  location.href='https://wa.me/6285174137427?text='+encodeURIComponent(teks);
 };
 </script>
